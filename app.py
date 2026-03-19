@@ -1,7 +1,7 @@
 from flask import Flask, jsonify
 import os
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 livros = [
     {"id":1,"nome":"Principe","escritor":"Machiavel"},
@@ -17,6 +17,6 @@ def home():
 def listar_livros():
     return jsonify(livros)
 
-if _name_ == "_main_":
+if _name_ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
